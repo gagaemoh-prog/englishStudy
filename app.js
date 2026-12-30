@@ -24,6 +24,7 @@
   const cardStatusBadge = document.getElementById("cardStatusBadge");
   const cardCounter = document.getElementById("cardCounter");
   const cardPromptLabel = document.getElementById("cardPromptLabel");
+  const questionSpeakBtn = document.getElementById("questionSpeakBtn");
   const questionText = document.getElementById("questionText");
 
   const prevBtn = document.getElementById("prevBtn");
@@ -49,6 +50,7 @@
   const orderDiffBox = document.getElementById("orderDiffBox");
   const orderDiffTokens = document.getElementById("orderDiffTokens");
   const orderCorrectText = document.getElementById("orderCorrectText");
+  const orderSpeakBtn = document.getElementById("orderSpeakBtn");
   const orderNoteBox = document.getElementById("orderNoteBox");
   const orderNoteText = document.getElementById("orderNoteText");
   const orderCheckBtn = document.getElementById("orderCheckBtn");
@@ -64,6 +66,7 @@
   const writeResultArea = document.getElementById("writeResultArea");
   const writeUserDiff = document.getElementById("writeUserDiff");
   const writeModelAnswer = document.getElementById("writeModelAnswer");
+  const writeSpeakBtn = document.getElementById("writeSpeakBtn");
   const writeAltBox = document.getElementById("writeAltBox");
   const writeAltList = document.getElementById("writeAltList");
   const writeMinorNotice = document.getElementById("writeMinorNotice");
@@ -216,7 +219,34 @@
     return q.en.trim().split(/\s+/);
   }
 
+  const supportsSpeech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+
+  function stopSpeaking() {
+    if (supportsSpeech) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function speakEnglish(text) {
+    if (!supportsSpeech || !text) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.95;
+
+    const voices = window.speechSynthesis.getVoices();
+    const enVoice =
+      voices.find((v) => v.lang === "en-US") ||
+      voices.find((v) => v.lang && v.lang.startsWith("en"));
+    if (enVoice) {
+      utter.voice = enVoice;
+    }
+
+    window.speechSynthesis.speak(utter);
+  }
+
   function resetCurrentQuestionState() {
+    stopSpeaking();
     state.jpAnswerVisible = false;
     state.orderChecked = false;
     state.orderSelected = [];
@@ -274,6 +304,11 @@
     jpPanel.classList.toggle("is-hidden", state.mode !== "jp");
     orderPanel.classList.toggle("is-hidden", state.mode !== "order");
     writePanel.classList.toggle("is-hidden", state.mode !== "write");
+
+    // 読み上げボタンの表示制御（日本語訳モードでは問題文が英文）
+    questionSpeakBtn.classList.toggle("is-hidden", !supportsSpeech || state.mode !== "jp");
+    orderSpeakBtn.classList.toggle("is-hidden", !supportsSpeech);
+    writeSpeakBtn.classList.toggle("is-hidden", !supportsSpeech);
 
     if (state.mode === "jp") {
       renderJpMode(current, cleared);
@@ -616,6 +651,22 @@
     state.currentIndex = 0;
     resetCurrentQuestionState();
     render();
+  });
+
+  // 音声読み上げイベント
+  questionSpeakBtn.addEventListener("click", () => {
+    const current = state.filtered[state.currentIndex];
+    if (current) speakEnglish(current.en);
+  });
+
+  orderSpeakBtn.addEventListener("click", () => {
+    const current = state.filtered[state.currentIndex];
+    if (current) speakEnglish(current.en);
+  });
+
+  writeSpeakBtn.addEventListener("click", () => {
+    const current = state.filtered[state.currentIndex];
+    if (current) speakEnglish(current.en);
   });
 
   // 1. 日本語訳イベント

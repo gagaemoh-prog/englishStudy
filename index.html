@@ -67,7 +67,12 @@
         </div>
 
         <div class="card__body">
-          <p id="cardPromptLabel" class="card__prompt-label"></p>
+          <div class="prompt-row">
+            <p id="cardPromptLabel" class="card__prompt-label"></p>
+            <button type="button" id="questionSpeakBtn" class="speak-btn is-hidden" aria-label="英文を読み上げる">
+              🔊 読み上げる
+            </button>
+          </div>
           <p id="questionText" class="card__question"></p>
         </div>
 
@@ -122,7 +127,12 @@
               <div id="orderDiffTokens" class="diff-tokens"></div>
             </div>
             <div class="answer-box">
-              <span class="answer-box__label">正しい語順</span>
+              <div class="answer-box__header">
+                <span class="answer-box__label">正しい語順</span>
+                <button type="button" id="orderSpeakBtn" class="speak-btn" aria-label="正しい英文を読み上げる">
+                  🔊 読み上げる
+                </button>
+              </div>
               <p id="orderCorrectText" class="answer-box__text"></p>
             </div>
             <div id="orderNoteBox" class="note-box">
@@ -181,7 +191,12 @@
                 <div id="writeUserDiff" class="diff-tokens"></div>
               </div>
               <div class="compare-row">
-                <span class="compare-row__label">模範解答</span>
+                <div class="answer-box__header">
+                  <span class="compare-row__label">模範解答</span>
+                  <button type="button" id="writeSpeakBtn" class="speak-btn" aria-label="模範解答の英文を読み上げる">
+                    🔊 読み上げる
+                  </button>
+                </div>
                 <p id="writeModelAnswer" class="compare-row__text"></p>
               </div>
               <div id="writeAltBox" class="compare-row is-hidden">
@@ -236,7 +251,7 @@
     </main>
   </div>
 
-  <script src="data/questions.js"></script>
-  <script src="app.js"></script>
+  <script src="data/questions.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

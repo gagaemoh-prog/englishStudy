@@ -579,5 +579,443 @@ window.QUESTION_DATA = [
     hint: "The man / order / them / not to move",
     words: ["The", "man", "ordered", "them", "not", "to", "move."],
     note: "「〜しないように命じる」は order + 人 + not to + 動詞の原形。"
+  },
+
+  // =========================================================
+  // 単元：make / call / name + 人・モノ + 形容詞・名詞
+  // 日本語訳モード用（10問）
+  // =========================================================
+  {
+    id: "mcn-jp-01",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "This song makes me happy.",
+    jp: "この歌は私を幸せにします。",
+    note: "make + 人・モノ + 形容詞 =「〜を…にする」。"
+  },
+  {
+    id: "mcn-jp-02",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "My friends call me Ken.",
+    jp: "私の友達は私をケンと呼びます。",
+    note: "call + A + B =「AをBと呼ぶ」。"
+  },
+  {
+    id: "mcn-jp-03",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "We named our dog Pochi.",
+    jp: "私たちは犬をポチと名付けました。",
+    note: "name + A + B =「AをBと名付ける」。"
+  },
+  {
+    id: "mcn-jp-04",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "The news made everyone sad.",
+    jp: "そのニュースはみんなを悲しくさせました。",
+    note: "made は make の過去形。make + 人 + 形容詞で「人を〜な気持ちにさせる」。"
+  },
+  {
+    id: "mcn-jp-05",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "People call Kyoto an old city.",
+    jp: "人々は京都を古い都市と呼びます。",
+    note: "call + Kyoto + an old city で「京都を古い都市と呼ぶ」。"
+  },
+  {
+    id: "mcn-jp-06",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "They named their baby Hana.",
+    jp: "彼らは赤ちゃんをハナと名付けました。",
+    note: "name + 人 + 名前 で「〜と名付ける」。"
+  },
+  {
+    id: "mcn-jp-07",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "His joke made us angry.",
+    jp: "彼の冗談は私たちを怒らせました。",
+    note: "make + us + angry =「私たちを怒らせる」。"
+  },
+  {
+    id: "mcn-jp-08",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "We call this flower a sunflower.",
+    jp: "私たちはこの花をヒマワリと呼びます。",
+    note: "call + this flower + a sunflower。"
+  },
+  {
+    id: "mcn-jp-09",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "She named her cat Momo.",
+    jp: "彼女は自分の猫をモモと名付けました。",
+    note: "named は name の過去形。"
+  },
+  {
+    id: "mcn-jp-10",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "Hard work made him a great player.",
+    jp: "一生懸命な努力が彼を素晴らしい選手にしました。",
+    note: "make + A + 名詞 =「Aを（名詞）にする」。"
+  },
+
+  // =========================================================
+  // 単元：make / call / name + 人・モノ + 形容詞・名詞
+  // 並べ替えクイズ＆英作文モード用（10問）
+  // =========================================================
+  {
+    id: "mcn-en-01",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "音楽は私を幸せにします。",
+    en: "Music makes me happy.",
+    altAnswers: [],
+    hint: "Music / make / me / happy",
+    words: ["Music", "makes", "me", "happy."],
+    note: "主語が Music（三人称単数）なので makes。"
+  },
+  {
+    id: "mcn-en-02",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "私をユミと呼んでください。",
+    en: "Please call me Yumi.",
+    altAnswers: ["Call me Yumi, please."],
+    hint: "Please / call / me / Yumi",
+    words: ["Please", "call", "me", "Yumi."],
+    note: "call + A + B =「AをBと呼ぶ」。命令文なので動詞の原形 call。"
+  },
+  {
+    id: "mcn-en-03",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "私たちは猫をタマと名付けました。",
+    en: "We named our cat Tama.",
+    altAnswers: ["We named the cat Tama."],
+    hint: "name / our cat / Tama",
+    words: ["We", "named", "our", "cat", "Tama."],
+    note: "name + A + B =「AをBと名付ける」。"
+  },
+  {
+    id: "mcn-en-04",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "その映画は彼女を悲しくさせました。",
+    en: "The movie made her sad.",
+    altAnswers: [],
+    hint: "The movie / make / her / sad",
+    words: ["The", "movie", "made", "her", "sad."],
+    note: "過去形なので made。her は目的格。"
+  },
+  {
+    id: "mcn-en-05",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "みんな彼をトムと呼びます。",
+    en: "Everyone calls him Tom.",
+    altAnswers: [],
+    hint: "Everyone / call / him / Tom",
+    words: ["Everyone", "calls", "him", "Tom."],
+    note: "Everyone は単数扱いなので calls。"
+  },
+  {
+    id: "mcn-en-06",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "彼は自分の犬をラッキーと名付けました。",
+    en: "He named his dog Lucky.",
+    altAnswers: [],
+    hint: "name / his dog / Lucky",
+    words: ["He", "named", "his", "dog", "Lucky."],
+    note: "name + his dog + Lucky。"
+  },
+  {
+    id: "mcn-en-07",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "この仕事は私を疲れさせました。",
+    en: "This work made me tired.",
+    altAnswers: ["This job made me tired."],
+    hint: "This work / make / me / tired",
+    words: ["This", "work", "made", "me", "tired."],
+    note: "「疲れた」は形容詞 tired。"
+  },
+  {
+    id: "mcn-en-08",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "あなたはこの鳥を英語で何と呼びますか。",
+    en: "What do you call this bird in English?",
+    altAnswers: [],
+    hint: "What / call / this bird / in English",
+    words: ["What", "do", "you", "call", "this", "bird", "in", "English?"],
+    note: "What do you call A? =「Aを何と呼びますか」。よく出る重要表現です。"
+  },
+  {
+    id: "mcn-en-09",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "彼女たちはそのチームを「スターズ」と名付けました。",
+    en: "They named the team Stars.",
+    altAnswers: [],
+    hint: "They / name / the team / Stars",
+    words: ["They", "named", "the", "team", "Stars."],
+    note: "name + the team + Stars。"
+  },
+  {
+    id: "mcn-en-10",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "私たちは彼をキャプテンにしました。",
+    en: "We made him our captain.",
+    altAnswers: ["We made him captain.", "We made him the captain."],
+    hint: "make / him / our captain",
+    words: ["We", "made", "him", "our", "captain."],
+    note: "make + 人 + 名詞 =「人を（役職・立場など）にする」。"
+  },
+
+  // =========================================================
+  // 単元：keep / leave / find / think + 人・モノ + 形容詞・名詞
+  // 日本語訳モード用（12問）
+  // =========================================================
+  {
+    id: "klft-jp-01",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "Please keep your room clean.",
+    jp: "あなたの部屋をきれいな状態に保ってください。",
+    note: "keep + A + 形容詞 =「Aを〜な状態に保つ」。"
+  },
+  {
+    id: "klft-jp-02",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "Don't leave the door open.",
+    jp: "ドアを開けたままにしないでください。",
+    note: "leave + A + 形容詞 =「Aを〜な状態のままにしておく」。"
+  },
+  {
+    id: "klft-jp-03",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "I found this book very interesting.",
+    jp: "私はこの本がとてもおもしろいと分かりました。",
+    note: "find + A + 形容詞 =「Aが〜だと分かる・思う」。found は find の過去形。"
+  },
+  {
+    id: "klft-jp-04",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "I think him a kind person.",
+    jp: "私は彼を親切な人だと思います。",
+    note: "think + A + 名詞/形容詞 =「Aを〜だと思う」。"
+  },
+  {
+    id: "klft-jp-05",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "This coat keeps me warm.",
+    jp: "このコートは私を暖かく保ってくれます。",
+    note: "keep + me + warm =「私を暖かく保つ」。"
+  },
+  {
+    id: "klft-jp-06",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "He left the window closed.",
+    jp: "彼は窓を閉めたままにしました。",
+    note: "left は leave の過去形。closed は「閉まった」という形容詞。"
+  },
+  {
+    id: "klft-jp-07",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "We found the math problem difficult.",
+    jp: "私たちはその数学の問題が難しいと分かりました。",
+    note: "find + the math problem + difficult。"
+  },
+  {
+    id: "klft-jp-08",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "She thinks the plan very good.",
+    jp: "彼女はその計画がとてもよいと思っています。",
+    note: "主語が She なので thinks。"
+  },
+  {
+    id: "klft-jp-09",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "We should keep the park clean.",
+    jp: "私たちはその公園をきれいに保つべきです。",
+    note: "should keep + A + clean で「Aをきれいに保つべきだ」。"
+  },
+  {
+    id: "klft-jp-10",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "Please leave me alone.",
+    jp: "私をひとりにしておいてください。",
+    note: "leave + 人 + alone =「人をひとりにしておく・そっとしておく」。"
+  },
+  {
+    id: "klft-jp-11",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "I found him a good friend.",
+    jp: "私は彼がよい友達だと分かりました。",
+    note: "find + A + 名詞 =「Aが（名詞）だと分かる」。"
+  },
+  {
+    id: "klft-jp-12",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "Everyone thought the story true.",
+    jp: "みんなその話が本当だと思いました。",
+    note: "thought は think の過去形。true =「本当の」。"
+  },
+
+  // =========================================================
+  // 単元：keep / leave / find / think + 人・モノ + 形容詞・名詞
+  // 並べ替えクイズ＆英作文モード用（12問）
+  // =========================================================
+  {
+    id: "klft-en-01",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "部屋をきれいにしておきなさい。",
+    en: "Keep your room clean.",
+    altAnswers: ["Keep the room clean."],
+    hint: "Keep / your room / clean",
+    words: ["Keep", "your", "room", "clean."],
+    note: "keep + A + 形容詞 =「Aを〜な状態に保つ」。"
+  },
+  {
+    id: "klft-en-02",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "窓を開けたままにしてください。",
+    en: "Please leave the window open.",
+    altAnswers: ["Leave the window open, please."],
+    hint: "Please / leave / the window / open",
+    words: ["Please", "leave", "the", "window", "open."],
+    note: "leave + A + open =「Aを開けたままにする」。"
+  },
+  {
+    id: "klft-en-03",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "私は英語が楽しいと分かりました。",
+    en: "I found English fun.",
+    altAnswers: ["I found English interesting."],
+    hint: "find / English / fun",
+    words: ["I", "found", "English", "fun."],
+    note: "find + A + 形容詞 =「Aが〜だと分かる」。"
+  },
+  {
+    id: "klft-en-04",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "私はこの映画がおもしろいと思います。",
+    en: "I think this movie interesting.",
+    altAnswers: [],
+    hint: "think / this movie / interesting",
+    words: ["I", "think", "this", "movie", "interesting."],
+    note: "think + A + 形容詞 =「Aを〜だと思う」。"
+  },
+  {
+    id: "klft-en-05",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "この飲み物はあなたを涼しく保ちます。",
+    en: "This drink keeps you cool.",
+    altAnswers: [],
+    hint: "This drink / keep / you / cool",
+    words: ["This", "drink", "keeps", "you", "cool."],
+    note: "主語が This drink なので keeps。"
+  },
+  {
+    id: "klft-en-06",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "彼女はかばんを空のままにしておきました。",
+    en: "She left her bag empty.",
+    altAnswers: ["She left the bag empty."],
+    hint: "leave / her bag / empty",
+    words: ["She", "left", "her", "bag", "empty."],
+    note: "empty =「空の」。left は leave の過去形。"
+  },
+  {
+    id: "klft-en-07",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "彼はその箱が空だと分かりました。",
+    en: "He found the box empty.",
+    altAnswers: [],
+    hint: "find / the box / empty",
+    words: ["He", "found", "the", "box", "empty."],
+    note: "find + the box + empty で「箱が空だと分かる」。"
+  },
+  {
+    id: "klft-en-08",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "私たちは彼女がよい先生だと思います。",
+    en: "We think her a good teacher.",
+    altAnswers: [],
+    hint: "think / her / a good teacher",
+    words: ["We", "think", "her", "a", "good", "teacher."],
+    note: "think + A + 名詞 =「Aを（名詞）だと思う」。"
+  },
+  {
+    id: "klft-en-09",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "彼はいつも机をきれいに保っています。",
+    en: "He always keeps his desk clean.",
+    altAnswers: [],
+    hint: "always / keep / his desk / clean",
+    words: ["He", "always", "keeps", "his", "desk", "clean."],
+    note: "頻度を表す always は一般動詞 keeps の前に置きます。"
+  },
+  {
+    id: "klft-en-10",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "私をひとりにしておかないでください。",
+    en: "Don't leave me alone.",
+    altAnswers: ["Do not leave me alone.", "Please don't leave me alone."],
+    hint: "Don't / leave / me / alone",
+    words: ["Don't", "leave", "me", "alone."],
+    note: "否定の命令文 Don't + 動詞の原形。leave me alone =「私をひとりにしておく」。"
+  },
+  {
+    id: "klft-en-11",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "彼女はその質問が簡単だと分かりました。",
+    en: "She found the question easy.",
+    altAnswers: [],
+    hint: "find / the question / easy",
+    words: ["She", "found", "the", "question", "easy."],
+    note: "「簡単な」は easy。found は find の過去形。"
+  },
+  {
+    id: "klft-en-12",
+    unit: "keep / leave / find / think + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "私は彼の考えが正しいと思いました。",
+    en: "I thought his idea right.",
+    altAnswers: ["I thought his idea correct."],
+    hint: "think / his idea / right",
+    words: ["I", "thought", "his", "idea", "right."],
+    note: "thought は think の過去形。「正しい」は right。"
   }
 ];

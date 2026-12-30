@@ -247,6 +247,45 @@ body {
   margin-bottom: 16px;
 }
 
+.prompt-row,
+.answer-box__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.prompt-row .card__prompt-label,
+.answer-box__header .answer-box__label,
+.answer-box__header .compare-row__label {
+  margin-bottom: 0;
+}
+
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.speak-btn:hover {
+  background: #dbeafe;
+}
+
+.speak-btn:active {
+  transform: scale(0.97);
+}
+
 .card__prompt-label {
   margin: 0 0 6px;
   font-size: 0.82rem;
