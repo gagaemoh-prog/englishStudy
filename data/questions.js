@@ -103,6 +103,30 @@ window.QUESTION_DATA = [
     jp: "彼は彼らに廊下を走らないように言いました。",
     note: "「〜しないように言う」は to の直前に not を置いて not to + 動詞の原形 にします。"
   },
+  {
+    id: "taw-jp-11",
+    unit: "tell / ask / want + 人 + to + 動詞の原形",
+    type: "jp",
+    en: "The teacher told the students to finish their homework.",
+    jp: "先生は生徒たちに宿題を終えるように言いました。",
+    note: "tell + 人 + to + 動詞の原形。their homework =「彼らの宿題」。"
+  },
+  {
+    id: "taw-jp-12",
+    unit: "tell / ask / want + 人 + to + 動詞の原形",
+    type: "jp",
+    en: "Mary asked Ken to help her.",
+    jp: "メアリーはケンに彼女を手伝ってくれるように頼みました。",
+    note: "ask + 人 + to + 動詞の原形 =「人に〜するように頼む」。"
+  },
+  {
+    id: "taw-jp-13",
+    unit: "tell / ask / want + 人 + to + 動詞の原形",
+    type: "jp",
+    en: "They want me to be a doctor.",
+    jp: "彼らは私に医者になってほしいと思っています。",
+    note: "「〜になる」は be動詞の原形 be を使います（to be a doctor）。"
+  },
 
   // =========================================================
   // 単元：tell / ask / want + 人 + to + 動詞の原形
@@ -217,6 +241,39 @@ window.QUESTION_DATA = [
     hint: "mother / tell / not to / watch TV",
     words: ["My", "mother", "told", "me", "not", "to", "watch", "TV."],
     note: "「〜しないように言う」は tell + 人 + not to + 動詞の原形。"
+  },
+  {
+    id: "taw-en-11",
+    unit: "tell / ask / want + 人 + to + 動詞の原形",
+    type: "en",
+    jp: "先生は生徒たちに宿題を終えるように言いました。",
+    en: "The teacher told the students to finish their homework.",
+    altAnswers: [],
+    hint: "The teacher / tell / the students / finish / their homework",
+    words: ["The", "teacher", "told", "the", "students", "to", "finish", "their", "homework."],
+    note: "tell + the students + to finish で「生徒たちに終えるように言う」。"
+  },
+  {
+    id: "taw-en-12",
+    unit: "tell / ask / want + 人 + to + 動詞の原形",
+    type: "en",
+    jp: "メアリーはケンに彼女を手伝ってくれるように頼みました。",
+    en: "Mary asked Ken to help her.",
+    altAnswers: [],
+    hint: "Mary / ask / Ken / help / her",
+    words: ["Mary", "asked", "Ken", "to", "help", "her."],
+    note: "ask + Ken + to help her で「ケンに彼女を手伝うように頼む」。"
+  },
+  {
+    id: "taw-en-13",
+    unit: "tell / ask / want + 人 + to + 動詞の原形",
+    type: "en",
+    jp: "彼らは私に医者になってほしいと思っています。",
+    en: "They want me to be a doctor.",
+    altAnswers: ["They want me to become a doctor."],
+    hint: "They / want / me / be / a doctor",
+    words: ["They", "want", "me", "to", "be", "a", "doctor."],
+    note: "want + me + to be a doctor で「私に医者になってほしい」。"
   },
 
   // =========================================================
@@ -665,6 +722,30 @@ window.QUESTION_DATA = [
     jp: "一生懸命な努力が彼を素晴らしい選手にしました。",
     note: "make + A + 名詞 =「Aを（名詞）にする」。"
   },
+  {
+    id: "mcn-jp-11",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "Don't make the boy sad.",
+    jp: "その男の子を悲しくさせないでください。",
+    note: "否定の命令文 Don't + make + 人 + 形容詞。"
+  },
+  {
+    id: "mcn-jp-12",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "Everyone calls you the star.",
+    jp: "みんなあなたをそのスターと呼びます。",
+    note: "Everyone は単数扱いなので calls。call + A + B =「AをBと呼ぶ」。"
+  },
+  {
+    id: "mcn-jp-13",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "jp",
+    en: "I named the cat Tama.",
+    jp: "私はその猫をタマと名付けました。",
+    note: "name + A + B =「AをBと名付ける」。"
+  },
 
   // =========================================================
   // 単元：make / call / name + 人・モノ + 形容詞・名詞
@@ -779,6 +860,39 @@ window.QUESTION_DATA = [
     hint: "make / him / our captain",
     words: ["We", "made", "him", "our", "captain."],
     note: "make + 人 + 名詞 =「人を（役職・立場など）にする」。"
+  },
+  {
+    id: "mcn-en-11",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "その男の子を悲しくさせないでください。",
+    en: "Don't make the boy sad.",
+    altAnswers: ["Do not make the boy sad.", "Please don't make the boy sad."],
+    hint: "Don't / make / the boy / sad",
+    words: ["Don't", "make", "the", "boy", "sad."],
+    note: "否定の命令文 Don't + make + 人 + 形容詞。"
+  },
+  {
+    id: "mcn-en-12",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "みんなあなたをそのスターと呼びます。",
+    en: "Everyone calls you the star.",
+    altAnswers: ["Everyone calls you a star."],
+    hint: "Everyone / call / you / the star",
+    words: ["Everyone", "calls", "you", "the", "star."],
+    note: "Everyone は単数扱いなので calls。"
+  },
+  {
+    id: "mcn-en-13",
+    unit: "make / call / name + 人・モノ + 形容詞・名詞",
+    type: "en",
+    jp: "私はその猫をタマと名付けました。",
+    en: "I named the cat Tama.",
+    altAnswers: [],
+    hint: "name / the cat / Tama",
+    words: ["I", "named", "the", "cat", "Tama."],
+    note: "name + the cat + Tama で「その猫をタマと名付ける」。"
   },
 
   // =========================================================
@@ -1017,5 +1131,243 @@ window.QUESTION_DATA = [
     hint: "think / his idea / right",
     words: ["I", "thought", "his", "idea", "right."],
     note: "thought は think の過去形。「正しい」は right。"
+  },
+
+  // =========================================================
+  // 単元：Why ...?（Because 〜 / To + 動詞の原形）
+  // 日本語訳モード用（12問：Because 4問 / To+動詞 8問）
+  // =========================================================
+  {
+    id: "why-jp-01",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why were you late? — Because I missed the bus.",
+    jp: "なぜ遅れたのですか。— バスに乗り遅れたからです。",
+    note: "Why ...? に対して理由を文で答えるときは Because + 主語 + 動詞 〜. を使います。"
+  },
+  {
+    id: "why-jp-02",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why do you like summer? — Because I like swimming.",
+    jp: "なぜ夏が好きなのですか。— 泳ぐのが好きだからです。",
+    note: "Because + 主語 + 動詞 で「〜だからです」。"
+  },
+  {
+    id: "why-jp-03",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why did she stay home yesterday? — Because she had a cold.",
+    jp: "なぜ彼女は昨日家にいたのですか。— 風邪をひいていたからです。",
+    note: "have a cold =「風邪をひいている」。過去形なので had a cold。"
+  },
+  {
+    id: "why-jp-04",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why are you so happy? — Because I passed the exam.",
+    jp: "なぜそんなにうれしいのですか。— 試験に合格したからです。",
+    note: "pass the exam =「試験に合格する」。"
+  },
+  {
+    id: "why-jp-05",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why did you go to the library? — To study English.",
+    jp: "なぜ図書館に行ったのですか。— 英語を勉強するためです。",
+    note: "目的を答えるときは不定詞を使って To + 動詞の原形（〜するためです）と答えられます。"
+  },
+  {
+    id: "why-jp-06",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why did Ken go to the park? — To play soccer with his friends.",
+    jp: "なぜケンは公園に行ったのですか。— 友達とサッカーをするためです。",
+    note: "To play soccer =「サッカーをするため（です）」。"
+  },
+  {
+    id: "why-jp-07",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why do you get up early every day? — To walk my dog.",
+    jp: "なぜ毎日早く起きるのですか。— 犬の散歩をするためです。",
+    note: "walk my dog =「犬を散歩させる」。"
+  },
+  {
+    id: "why-jp-08",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why did she go to London? — To learn music.",
+    jp: "なぜ彼女はロンドンに行ったのですか。— 音楽を学ぶためです。",
+    note: "To learn music =「音楽を学ぶため（です）」。"
+  },
+  {
+    id: "why-jp-09",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why did you buy those flowers? — To give them to my mother.",
+    jp: "なぜその花を買ったのですか。— 母にあげるためです。",
+    note: "give A to B =「AをBにあげる」。"
+  },
+  {
+    id: "why-jp-10",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why did he come to Japan? — To visit his uncle.",
+    jp: "なぜ彼は日本に来たのですか。— おじを訪ねるためです。",
+    note: "To visit his uncle =「おじを訪ねるため（です）」。"
+  },
+  {
+    id: "why-jp-11",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why do you save money? — To buy a new bike.",
+    jp: "なぜお金を貯めているのですか。— 新しい自転車を買うためです。",
+    note: "save money =「お金を貯める」。To buy 〜 =「〜を買うためです」。"
+  },
+  {
+    id: "why-jp-12",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "jp",
+    en: "Why did they go to the station? — To meet their grandmother.",
+    jp: "なぜ彼らは駅に行ったのですか。— 祖母に会う（迎えに行く）ためです。",
+    note: "To meet 〜 =「〜に会うため（迎えに行くため）です」。"
+  },
+
+  // =========================================================
+  // 単元：Why ...?（Because 〜 / To + 動詞の原形）
+  // 並べ替えクイズ＆英作文モード用（12問：Because 4問 / To+動詞 8問）
+  // =========================================================
+  {
+    id: "why-en-01",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why did you go to bed early? / A: 疲れていたからです。（Aを英語に）",
+    en: "Because I was tired.",
+    altAnswers: [],
+    hint: "Because / I / was / tired",
+    words: ["Because", "I", "was", "tired."],
+    note: "過去の理由なので Because I was tired. と答えます。"
+  },
+  {
+    id: "why-en-02",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why do you like English? / A: おもしろいからです。（Aを英語に）",
+    en: "Because it is interesting.",
+    altAnswers: ["Because it's interesting."],
+    hint: "Because / it / is / interesting",
+    words: ["Because", "it", "is", "interesting."],
+    note: "English を受けて主語は it にします。"
+  },
+  {
+    id: "why-en-03",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why didn't you go out yesterday? / A: 雨が降っていたからです。（Aを英語に）",
+    en: "Because it rained.",
+    altAnswers: ["Because it was rainy.", "Because it was raining."],
+    hint: "Because / it / rained",
+    words: ["Because", "it", "rained."],
+    note: "天気を表す主語は it を使います。"
+  },
+  {
+    id: "why-en-04",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why did he run so fast? / A: 彼は急いでいたからです。（Aを英語に）",
+    en: "Because he was in a hurry.",
+    altAnswers: [],
+    hint: "Because / he / was / in a hurry",
+    words: ["Because", "he", "was", "in", "a", "hurry."],
+    note: "be in a hurry =「急いでいる」。"
+  },
+  {
+    id: "why-en-05",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why did you go to the store? / A: 牛乳を買うためです。（Aを英語に）",
+    en: "To buy some milk.",
+    altAnswers: ["To buy milk."],
+    hint: "To / buy / some milk",
+    words: ["To", "buy", "some", "milk."],
+    note: "目的を答えるときは To + 動詞の原形 を使います。"
+  },
+  {
+    id: "why-en-06",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why did she go to the library? / A: 本を借りるためです。（Aを英語に）",
+    en: "To borrow a book.",
+    altAnswers: ["To borrow some books.", "To borrow books."],
+    hint: "To / borrow / a book",
+    words: ["To", "borrow", "a", "book."],
+    note: "「借りる」は borrow。To borrow a book. =「本を借りるためです」。"
+  },
+  {
+    id: "why-en-07",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why did you get up early? / A: 一番電車に乗るためです。（Aを英語に）",
+    en: "To catch the first train.",
+    altAnswers: ["To take the first train."],
+    hint: "To / catch / the first train",
+    words: ["To", "catch", "the", "first", "train."],
+    note: "「電車に乗る・間に合う」は catch the train。"
+  },
+  {
+    id: "why-en-08",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why does Ken practice every day? / A: 次の試合に勝つためです。（Aを英語に）",
+    en: "To win the next game.",
+    altAnswers: [],
+    hint: "To / win / the next game",
+    words: ["To", "win", "the", "next", "game."],
+    note: "To win 〜 =「〜に勝つためです」。"
+  },
+  {
+    id: "why-en-09",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why did you call Yumi? / A: 彼女をパーティーに招待するためです。（Aを英語に）",
+    en: "To invite her to the party.",
+    altAnswers: [],
+    hint: "To / invite / her / to the party",
+    words: ["To", "invite", "her", "to", "the", "party."],
+    note: "invite A to B =「AをBに招待する」。"
+  },
+  {
+    id: "why-en-10",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why did he go to Kyoto? / A: 古いお寺を見るためです。（Aを英語に）",
+    en: "To see old temples.",
+    altAnswers: ["To visit old temples."],
+    hint: "To / see / old temples",
+    words: ["To", "see", "old", "temples."],
+    note: "temple =「お寺」。複数形 temples にします。"
+  },
+  {
+    id: "why-en-11",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why do you study math hard? / A: 先生になるためです。（Aを英語に）",
+    en: "To become a teacher.",
+    altAnswers: ["To be a teacher."],
+    hint: "To / become / a teacher",
+    words: ["To", "become", "a", "teacher."],
+    note: "To become a teacher. =「先生になるためです」。"
+  },
+  {
+    id: "why-en-12",
+    unit: "Why ...?（Because 〜 / To + 動詞の原形）",
+    type: "en",
+    jp: "Q: Why did she open the window? / A: 新鮮な空気を入れるためです。（Aを英語に）",
+    en: "To get some fresh air.",
+    altAnswers: ["To get fresh air."],
+    hint: "To / get / some fresh air",
+    words: ["To", "get", "some", "fresh", "air."],
+    note: "fresh air =「新鮮な空気」。"
   }
 ];
