@@ -145,9 +145,14 @@
              3. 英作文（自由入力）モード
              ================================================= -->
         <div id="writePanel" class="mode-panel is-hidden">
-          <div id="writeHintBox" class="hint-box is-hidden">
-            <span class="hint-box__label">ヒント：</span>
-            <span id="writeHintText" class="hint-box__text"></span>
+          <div id="writeHintWrap" class="hint-wrap is-hidden">
+            <div class="hint-header">
+              <button type="button" id="writeHintToggleBtn" class="text-btn">ヒントを非表示にする</button>
+            </div>
+            <div id="writeHintBox" class="hint-box">
+              <span class="hint-box__label">ヒント：</span>
+              <span id="writeHintText" class="hint-box__text"></span>
+            </div>
           </div>
 
           <div class="write-input-wrap">

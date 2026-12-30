@@ -1,5 +1,6 @@
 (() => {
   const STORAGE_KEY = "english_study_progress_v2";
+  const HINT_STORAGE_KEY = "english_study_write_hint_visible_v1";
   const ALL_UNITS = "__ALL__";
 
   const questions = Array.isArray(window.QUESTION_DATA) ? window.QUESTION_DATA : [];
@@ -55,6 +56,8 @@
 
   // 3. 英作文モードDOM
   const writePanel = document.getElementById("writePanel");
+  const writeHintWrap = document.getElementById("writeHintWrap");
+  const writeHintToggleBtn = document.getElementById("writeHintToggleBtn");
   const writeHintBox = document.getElementById("writeHintBox");
   const writeHintText = document.getElementById("writeHintText");
   const writeInput = document.getElementById("writeInput");
@@ -89,8 +92,26 @@
     orderChecked: false,
 
     // 3. 英作文状態
-    writeChecked: false
+    writeChecked: false,
+    writeHintVisible: loadHintVisible()
   };
+
+  function loadHintVisible() {
+    try {
+      const raw = localStorage.getItem(HINT_STORAGE_KEY);
+      return raw === null ? true : raw === "true";
+    } catch {
+      return true;
+    }
+  }
+
+  function saveHintVisible(visible) {
+    try {
+      localStorage.setItem(HINT_STORAGE_KEY, String(visible));
+    } catch {
+      // 保存不可環境では無視
+    }
+  }
 
   function loadProgress() {
     const empty = { jp: new Set(), order: new Set(), write: new Set() };
@@ -401,10 +422,14 @@
     questionText.textContent = current.jp;
 
     if (current.hint) {
-      writeHintBox.classList.remove("is-hidden");
+      writeHintWrap.classList.remove("is-hidden");
       writeHintText.textContent = current.hint;
+      writeHintBox.classList.toggle("is-hidden", !state.writeHintVisible);
+      writeHintToggleBtn.textContent = state.writeHintVisible
+        ? "ヒントを非表示にする"
+        : "ヒントを表示する";
     } else {
-      writeHintBox.classList.add("is-hidden");
+      writeHintWrap.classList.add("is-hidden");
     }
 
     writeInput.disabled = state.writeChecked;
@@ -627,6 +652,12 @@
   });
 
   // 3. 英作文イベント
+  writeHintToggleBtn.addEventListener("click", () => {
+    state.writeHintVisible = !state.writeHintVisible;
+    saveHintVisible(state.writeHintVisible);
+    render();
+  });
+
   writeCheckBtn.addEventListener("click", checkWriteAnswer);
 
   writeRetryBtn.addEventListener("click", () => {
