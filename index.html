@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中2英語 学習アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="header__title">中2英語 学習アプリ</h1>
+      <p class="header__subtitle">日本語訳・並べ替え・英作文トレーニング</p>
+    </header>
+
+    <main class="main">
+      <!-- 単元・モード選択 -->
+      <section class="controls" aria-label="出題設定">
+        <div class="control-group">
+          <label for="unitSelect" class="control-label">単元</label>
+          <select id="unitSelect" class="select"></select>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">学習モード</span>
+          <div class="mode-tabs" role="tablist" aria-label="学習モード">
+            <button type="button" class="mode-tab is-active" data-mode="jp" role="tab" aria-selected="true">
+              日本語訳
+            </button>
+            <button type="button" class="mode-tab" data-mode="order" role="tab" aria-selected="false">
+              並べ替え
+            </button>
+            <button type="button" class="mode-tab" data-mode="write" role="tab" aria-selected="false">
+              英作文
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="onlyUnmastered">
+            <span>まだクリアしていない問題だけ</span>
+          </label>
+          <button type="button" id="shuffleBtn" class="text-btn">出題順シャッフル</button>
+        </div>
+      </section>
+
+      <!-- 進捗表示 -->
+      <section class="progress-card" aria-label="学習進捗">
+        <div class="progress-header">
+          <span id="progressText" class="progress-text">クリア：0 / 0 問</span>
+          <span id="progressPercent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressFill" class="progress-bar__fill"></div>
+        </div>
+      </section>
+
+      <!-- 問題カード -->
+      <section class="card" id="questionCard" aria-live="polite">
+        <div class="card__meta">
+          <span id="cardUnit" class="badge badge--unit"></span>
+          <div class="card__meta-right">
+            <span id="cardStatusBadge" class="badge badge--done is-hidden">クリア済</span>
+            <span id="cardCounter" class="card__counter">1 / 10</span>
+          </div>
+        </div>
+
+        <div class="card__body">
+          <p id="cardPromptLabel" class="card__prompt-label"></p>
+          <p id="questionText" class="card__question"></p>
+        </div>
+
+        <!-- =================================================
+             1. 日本語訳モード
+             ================================================= -->
+        <div id="jpPanel" class="mode-panel">
+          <div id="jpAnswerArea" class="answer-area is-hidden">
+            <div class="answer-box">
+              <span class="answer-box__label">日本語訳</span>
+              <p id="jpAnswerText" class="answer-box__text"></p>
+            </div>
+            <div id="jpNoteBox" class="note-box">
+              <span class="note-box__label">解説・ポイント</span>
+              <p id="jpNoteText" class="note-box__text"></p>
+            </div>
+          </div>
+
+          <div class="card__actions">
+            <button type="button" id="jpShowAnswerBtn" class="btn btn--primary btn--full">
+              答えを見る
+            </button>
+            <button type="button" id="jpMasteredBtn" class="btn btn--mastered btn--full is-hidden">
+              覚えた！
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================
+             2. 並べ替えクイズモード
+             ================================================= -->
+        <div id="orderPanel" class="mode-panel is-hidden">
+          <div class="order-section">
+            <div class="order-label-row">
+              <span class="sub-label">あなたの解答（タップで戻せます）</span>
+              <button type="button" id="orderResetBtn" class="text-btn">リセット</button>
+            </div>
+            <div id="orderAnswerSlot" class="chip-area chip-area--slot" aria-label="選んだ単語">
+              <span class="chip-placeholder">下の単語をタップして並べてください</span>
+            </div>
+          </div>
+
+          <div class="order-section">
+            <span class="sub-label">単語ブロック</span>
+            <div id="orderPool" class="chip-area chip-area--pool" aria-label="単語の選択肢"></div>
+          </div>
+
+          <div id="orderResultArea" class="result-area is-hidden">
+            <div id="orderBanner" class="result-banner"></div>
+            <div id="orderDiffBox" class="diff-box is-hidden">
+              <span class="diff-box__label">位置ごとのチェック（緑：一致 / 赤：違い）</span>
+              <div id="orderDiffTokens" class="diff-tokens"></div>
+            </div>
+            <div class="answer-box">
+              <span class="answer-box__label">正しい語順</span>
+              <p id="orderCorrectText" class="answer-box__text"></p>
+            </div>
+            <div id="orderNoteBox" class="note-box">
+              <span class="note-box__label">解説・ポイント</span>
+              <p id="orderNoteText" class="note-box__text"></p>
+            </div>
+          </div>
+
+          <div class="card__actions">
+            <button type="button" id="orderCheckBtn" class="btn btn--primary btn--full">
+              判定する
+            </button>
+            <button type="button" id="orderRetryBtn" class="btn btn--secondary btn--full is-hidden">
+              もう一度並べ直す
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================
+             3. 英作文（自由入力）モード
+             ================================================= -->
+        <div id="writePanel" class="mode-panel is-hidden">
+          <div id="writeHintBox" class="hint-box is-hidden">
+            <span class="hint-box__label">ヒント：</span>
+            <span id="writeHintText" class="hint-box__text"></span>
+          </div>
+
+          <div class="write-input-wrap">
+            <label for="writeInput" class="sub-label">英文を入力してください</label>
+            <textarea
+              id="writeInput"
+              class="write-textarea"
+              rows="2"
+              placeholder="例: I asked him to open the door."
+              autocomplete="off"
+              autocapitalize="sentences"
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <div id="writeResultArea" class="result-area is-hidden">
+            <div class="diff-legend">
+              <span class="legend-item"><span class="dot dot--match"></span>一致</span>
+              <span class="legend-item"><span class="dot dot--extra"></span>違い・余分</span>
+              <span class="legend-item"><span class="dot dot--missing"></span>不足</span>
+            </div>
+
+            <div class="compare-box">
+              <div class="compare-row">
+                <span class="compare-row__label">あなたの入力（比較結果）</span>
+                <div id="writeUserDiff" class="diff-tokens"></div>
+              </div>
+              <div class="compare-row">
+                <span class="compare-row__label">模範解答</span>
+                <p id="writeModelAnswer" class="compare-row__text"></p>
+              </div>
+              <div id="writeAltBox" class="compare-row is-hidden">
+                <span class="compare-row__label">別解</span>
+                <ul id="writeAltList" class="alt-list"></ul>
+              </div>
+            </div>
+
+            <p id="writeMinorNotice" class="minor-notice is-hidden"></p>
+
+            <div id="writeNoteBox" class="note-box">
+              <span class="note-box__label">解説・ポイント</span>
+              <p id="writeNoteText" class="note-box__text"></p>
+            </div>
+          </div>
+
+          <div class="card__actions">
+            <button type="button" id="writeCheckBtn" class="btn btn--primary btn--full">
+              比較・答え合わせ
+            </button>
+            <div id="writeSelfGradeRow" class="action-grid is-hidden">
+              <button type="button" id="writeRetryBtn" class="btn btn--secondary">
+                もう一度やる
+              </button>
+              <button type="button" id="writeMarkCorrectBtn" class="btn btn--mastered">
+                正解にする
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 空状態（フィルタで0件のとき） -->
+      <section id="emptyState" class="card empty-state is-hidden">
+        <p class="empty-state__title">この条件の問題はすべてクリアしました！</p>
+        <p class="empty-state__desc">「まだクリアしていない問題だけ」のチェックを外すか、別の単元・モードを選んでください。</p>
+        <button type="button" id="showAllBtn" class="btn btn--secondary">すべての問題を表示</button>
+      </section>
+
+      <!-- ナビゲーション -->
+      <nav class="nav-row" aria-label="問題の切り替え">
+        <button type="button" id="prevBtn" class="btn btn--secondary">← 前の問題</button>
+        <button type="button" id="nextBtn" class="btn btn--secondary">次の問題 →</button>
+      </nav>
+
+      <!-- リセット -->
+      <div class="footer-actions">
+        <button type="button" id="resetProgressBtn" class="text-btn text-btn--danger">
+          この単元・モードの進捗をリセット
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
