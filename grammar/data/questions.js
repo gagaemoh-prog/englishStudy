@@ -18,6 +18,95 @@
  *   note: "解説・ポイント"   // 解説（任意）
  * }
  */
+/**
+ * 単元ごとの基本ルール
+ * 単元名（unit）をキーにして、ポイント（points）と例文（examples）を定義します。
+ */
+window.UNIT_RULES = {
+  "tell / ask / want + 人 + to + 動詞の原形": {
+    points: [
+      "tell + 人 + to + 動詞の原形：「人に〜するように言う（伝える）」",
+      "ask + 人 + to + 動詞の原形：「人に〜するように頼む」",
+      "want + 人 + to + 動詞の原形：「人に〜してほしい」",
+      "否定形（〜しないように）：「not to + 動詞の原形」の語順にする。",
+      "「人」の部分が代名詞のときは、目的格（me, you, him, her, us, them など）を使う。"
+    ],
+    examples: [
+      { en: "My mother told me to clean my room.", jp: "母は私に自分の部屋を掃除するように言いました。" },
+      { en: "I asked Ken to help me.", jp: "私はケンに私を手伝ってくれるように頼みました。" },
+      { en: "He told them not to run in the hallway.", jp: "彼は彼らに廊下を走らないように言いました。" }
+    ]
+  },
+  "advise / allow / expect + 人 + to + 動詞の原形": {
+    points: [
+      "advise + 人 + to + 動詞の原形：「人に〜するように忠告する（助言する）」",
+      "allow + 人 + to + 動詞の原形：「人が〜するのを許す（許可する）」",
+      "expect + 人 + to + 動詞の原形：「人が〜することを期待する（予期する）」",
+      "否定形（〜しないように）：to の直前に not を置いて「not to + 動詞の原形」にする。",
+      "動詞の advise（つづりは s）と、名詞の advice（つづりは c）のスペルに注意。"
+    ],
+    examples: [
+      { en: "The doctor advised me to get enough sleep.", jp: "医者は私に十分な睡眠をとるように忠告しました。" },
+      { en: "My mother allowed me to go to the concert.", jp: "母は私がコンサートに行くことを許してくれました。" },
+      { en: "We expect him to win the race.", jp: "私たちは彼がレースに勝つことを期待しています。" }
+    ]
+  },
+  "encourage / order + 人 + to + 動詞の原形": {
+    points: [
+      "encourage + 人 + to + 動詞の原形：「人に〜するように励ます（勧める）」",
+      "order + 人 + to + 動詞の原形：「人に〜するように命じる」",
+      "order は tell よりも強い「命令」のニュアンスで使われる。",
+      "否定形（〜しないように）：「not to + 動詞の原形」の語順にする。",
+      "「人」の部分が代名詞のときは、目的格（me, him, her, us, them など）を使う。"
+    ],
+    examples: [
+      { en: "My teacher encouraged me to join the speech contest.", jp: "先生は私にスピーチコンテストに参加するように励ましました。" },
+      { en: "The police officer ordered the man to stop his car.", jp: "警察官はその男に車を止めるように命じました。" },
+      { en: "Our coach encouraged us not to give up.", jp: "私たちのコーチは私たちにあきらめないように励ましました。" }
+    ]
+  },
+  "make / call / name + 人・モノ + 形容詞・名詞": {
+    points: [
+      "make + A + 形容詞 / 名詞：「Aを〜な状態にする / Aを（名詞）にする」",
+      "call + A + B（名詞）：「AをBと呼ぶ」",
+      "name + A + B（名詞）：「AをBと名付ける」",
+      "A（人・モノ）と後ろの語（形容詞・名詞）の間に「A＝後ろの語」の関係が成り立つ。",
+      "「Aを何と呼びますか」は What do you call A? の形を使う。"
+    ],
+    examples: [
+      { en: "This song makes me happy.", jp: "この歌は私を幸せにします。" },
+      { en: "My friends call me Ken.", jp: "私の友達は私をケンと呼びます。" },
+      { en: "We named our dog Pochi.", jp: "私たちは犬をポチと名付けました。" }
+    ]
+  },
+  "keep / leave / find / think + 人・モノ + 形容詞・名詞": {
+    points: [
+      "keep + A + 形容詞：「Aを〜な状態に保つ」",
+      "leave + A + 形容詞：「Aを〜な状態のままにしておく」",
+      "find + A + 形容詞 / 名詞：「Aが〜だと分かる（思う）」",
+      "think + A + 形容詞 / 名詞：「Aを〜だと思う」",
+      "過去形に注意：leave → left、find → found、think → thought。"
+    ],
+    examples: [
+      { en: "Please keep your room clean.", jp: "あなたの部屋をきれいな状態に保ってください。" },
+      { en: "Don't leave the door open.", jp: "ドアを開けたままにしないでください。" },
+      { en: "I found this book very interesting.", jp: "私はこの本がとてもおもしろいと分かりました。" }
+    ]
+  },
+  "Why ...?（Because 〜 / To + 動詞の原形）": {
+    points: [
+      "Why ...?（なぜ〜ですか）に対して、理由を文で答えるときは「Because + 主語 + 動詞 〜.」を使う。",
+      "目的（〜するためです）を答えるときは、不定詞を使って「To + 動詞の原形 〜.」で答えられる。",
+      "Because の後ろは必ず「主語 + 動詞」の形にする（時制も質問に合わせる）。",
+      "To の後ろは必ず「動詞の原形」にする。"
+    ],
+    examples: [
+      { en: "Why were you late? — Because I missed the bus.", jp: "なぜ遅れたのですか。— バスに乗り遅れたからです。" },
+      { en: "Why did you go to the library? — To study English.", jp: "なぜ図書館に行ったのですか。— 英語を勉強するためです。" }
+    ]
+  }
+};
+
 window.QUESTION_DATA = [
   // =========================================================
   // 単元：tell / ask / want + 人 + to + 動詞の原形

@@ -51,7 +51,10 @@ body {
 
 .header__top {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
   margin-bottom: 8px;
 }
 
@@ -127,7 +130,7 @@ body {
   outline-offset: 1px;
 }
 
-/* 3モードタブ */
+/* モードタブ */
 .mode-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -137,12 +140,17 @@ body {
   border-radius: 10px;
 }
 
+.mode-tabs--4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
 .mode-tab {
   border: none;
   background: transparent;
-  padding: 10px 6px;
+  padding: 10px 4px;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-muted);
   cursor: pointer;
@@ -774,6 +782,101 @@ body {
 
 .is-hidden {
   display: none !important;
+}
+
+/* =========================================================
+   基本ルールページ
+   ========================================================= */
+.rule-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.rule-card {
+  margin-bottom: 0;
+}
+
+.rule-card__header {
+  margin-bottom: 12px;
+}
+
+.rule-card__label {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.rule-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.rule-points {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.94rem;
+}
+
+.rule-points li {
+  line-height: 1.55;
+}
+
+.rule-examples {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.rule-examples__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.rule-example-item + .rule-example-item {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.rule-example-item__en {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rule-example-item__jp {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.rule-start-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.rule-start-btn {
+  padding: 10px 6px;
+  font-size: 0.85rem;
 }
 
 /* =========================================================

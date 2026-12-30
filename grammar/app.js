@@ -4,21 +4,28 @@
   const ALL_UNITS = "__ALL__";
 
   const questions = Array.isArray(window.QUESTION_DATA) ? window.QUESTION_DATA : [];
+  const unitRules = window.UNIT_RULES && typeof window.UNIT_RULES === "object" ? window.UNIT_RULES : {};
 
   // 共通DOM
   const unitSelect = document.getElementById("unitSelect");
   const modeTabs = document.querySelectorAll(".mode-tab");
+  const filterRow = document.getElementById("filterRow");
   const onlyUnmasteredCheckbox = document.getElementById("onlyUnmastered");
   const shuffleBtn = document.getElementById("shuffleBtn");
 
+  const progressCard = document.getElementById("progressCard");
   const progressText = document.getElementById("progressText");
   const progressPercent = document.getElementById("progressPercent");
   const progressFill = document.getElementById("progressFill");
   const progressBar = document.querySelector(".progress-bar");
 
+  const ruleSection = document.getElementById("ruleSection");
   const questionCard = document.getElementById("questionCard");
   const emptyState = document.getElementById("emptyState");
   const showAllBtn = document.getElementById("showAllBtn");
+
+  const navRow = document.getElementById("navRow");
+  const footerActions = document.getElementById("footerActions");
 
   const cardUnit = document.getElementById("cardUnit");
   const cardStatusBadge = document.getElementById("cardStatusBadge");
@@ -80,7 +87,7 @@
   // アプリ状態
   const state = {
     unit: ALL_UNITS,
-    mode: "jp", // "jp" | "order" | "write"
+    mode: "rule", // "rule" | "jp" | "order" | "write"
     onlyUnmastered: false,
     filtered: [],
     currentIndex: 0,
@@ -277,7 +284,114 @@
     progressBar.setAttribute("aria-valuenow", String(percent));
   }
 
+  function switchMode(nextMode) {
+    state.mode = nextMode;
+    modeTabs.forEach((t) => {
+      const active = t.dataset.mode === nextMode;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    applyFilter(true);
+  }
+
+  function renderRulePage() {
+    const targetUnits =
+      state.unit === ALL_UNITS
+        ? [...new Set(questions.map((q) => q.unit))]
+        : [state.unit];
+
+    ruleSection.innerHTML = "";
+
+    targetUnits.forEach((unit) => {
+      const rule = unitRules[unit];
+      const card = document.createElement("article");
+      card.className = "card rule-card";
+
+      const header = document.createElement("div");
+      header.className = "rule-card__header";
+      header.innerHTML = `
+        <span class="rule-card__label">基本のルール</span>
+        <h2 class="rule-card__title"></h2>
+      `;
+      header.querySelector(".rule-card__title").textContent = unit;
+      card.appendChild(header);
+
+      if (rule && Array.isArray(rule.points) && rule.points.length > 0) {
+        const ul = document.createElement("ul");
+        ul.className = "rule-points";
+        rule.points.forEach((pt) => {
+          const li = document.createElement("li");
+          li.textContent = pt;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+
+      if (rule && Array.isArray(rule.examples) && rule.examples.length > 0) {
+        const exBox = document.createElement("div");
+        exBox.className = "rule-examples";
+        const label = document.createElement("span");
+        label.className = "rule-examples__label";
+        label.textContent = "例文";
+        exBox.appendChild(label);
+
+        rule.examples.forEach((ex) => {
+          const item = document.createElement("div");
+          item.className = "rule-example-item";
+          const enP = document.createElement("p");
+          enP.className = "rule-example-item__en";
+          enP.textContent = ex.en;
+          const jpP = document.createElement("p");
+          jpP.className = "rule-example-item__jp";
+          jpP.textContent = ex.jp;
+          item.appendChild(enP);
+          item.appendChild(jpP);
+          exBox.appendChild(item);
+        });
+        card.appendChild(exBox);
+      }
+
+      const startGrid = document.createElement("div");
+      startGrid.className = "rule-start-grid";
+      [
+        { mode: "jp", label: "日本語訳 →" },
+        { mode: "order", label: "並べ替え →" },
+        { mode: "write", label: "英作文 →" }
+      ].forEach(({ mode, label }) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn--primary rule-start-btn";
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          if (state.unit === ALL_UNITS) {
+            unitSelect.value = unit;
+            state.unit = unit;
+          }
+          switchMode(mode);
+        });
+        startGrid.appendChild(btn);
+      });
+
+      card.appendChild(startGrid);
+      ruleSection.appendChild(card);
+    });
+  }
+
   function render() {
+    const isRuleMode = state.mode === "rule";
+    filterRow.classList.toggle("is-hidden", isRuleMode);
+    progressCard.classList.toggle("is-hidden", isRuleMode);
+    navRow.classList.toggle("is-hidden", isRuleMode);
+    footerActions.classList.toggle("is-hidden", isRuleMode);
+    ruleSection.classList.toggle("is-hidden", !isRuleMode);
+
+    if (isRuleMode) {
+      questionCard.classList.add("is-hidden");
+      emptyState.classList.add("is-hidden");
+      renderRulePage();
+      return;
+    }
+
     updateProgress();
 
     if (state.filtered.length === 0) {
@@ -630,14 +744,7 @@
     tab.addEventListener("click", () => {
       const nextMode = tab.dataset.mode;
       if (nextMode === state.mode) return;
-
-      state.mode = nextMode;
-      modeTabs.forEach((t) => {
-        const active = t.dataset.mode === nextMode;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      applyFilter(true);
+      switchMode(nextMode);
     });
   });
 
@@ -778,7 +885,7 @@
       }
     }
 
-    if (paramMode && ["jp", "order", "write"].includes(paramMode)) {
+    if (paramMode && ["rule", "jp", "order", "write"].includes(paramMode)) {
       state.mode = paramMode;
       modeTabs.forEach((t) => {
         const active = t.dataset.mode === paramMode;

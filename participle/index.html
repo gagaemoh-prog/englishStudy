@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>過去分詞 単語帳（不規則動詞30語）</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__top">
+        <a href="../index.html" class="header-link">← メニューに戻る</a>
+      </div>
+      <h1 class="header__title">過去分詞 単語帳</h1>
+      <p class="header__subtitle">不規則動詞 30語（原形・過去形・過去分詞）</p>
+    </header>
+
+    <main class="main">
+      <!-- モード切替タブ -->
+      <section class="controls" aria-label="学習モード選択">
+        <div class="mode-tabs" role="tablist" aria-label="学習モード">
+          <button type="button" class="mode-tab is-active" data-mode="list" role="tab" aria-selected="true">
+            一覧表
+          </button>
+          <button type="button" class="mode-tab" data-mode="card" role="tab" aria-selected="false">
+            単語帳
+          </button>
+          <button type="button" class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">
+            入力クイズ
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================
+           1. 一覧表モード（赤シート風）
+           ================================================= -->
+      <section id="listSection" class="mode-section" aria-label="不規則動詞一覧表">
+        <div class="card mask-controls">
+          <span class="control-label">赤シート（タップで個別にめくれます）</span>
+          <div class="mask-btn-row">
+            <button type="button" id="maskPastBtn" class="toggle-pill" aria-pressed="false">過去形を隠す</button>
+            <button type="button" id="maskPpBtn" class="toggle-pill" aria-pressed="false">過去分詞を隠す</button>
+            <button type="button" id="maskMeaningBtn" class="toggle-pill" aria-pressed="false">意味を隠す</button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-wrap">
+            <table class="verb-table">
+              <thead>
+                <tr>
+                  <th>原形</th>
+                  <th>過去形</th>
+                  <th>過去分詞</th>
+                  <th>意味</th>
+                  <th class="col-speak">音声</th>
+                </tr>
+              </thead>
+              <tbody id="verbTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+           2. フラッシュカードモード（単語帳）
+           ================================================= -->
+      <section id="cardSection" class="mode-section is-hidden" aria-label="フラッシュカード">
+        <div class="card card-options">
+          <div class="filter-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="onlyUnmasteredCheck">
+              <span>まだ覚えていない単語だけ</span>
+            </label>
+            <button type="button" id="cardShuffleBtn" class="text-btn">シャッフル</button>
+          </div>
+          <div class="filter-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="baseOnlyCheck">
+              <span>表面は「原形のみ」にする</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="progress-card" aria-label="学習進捗">
+          <div class="progress-header">
+            <span id="cardProgressText" class="progress-text">覚えた：0 / 30 語</span>
+            <span id="cardProgressPercent" class="progress-percent">0%</span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="cardProgressFill" class="progress-bar__fill"></div>
+          </div>
+        </div>
+
+        <div id="flashcardBox" class="card flashcard" role="button" tabindex="0" aria-label="カードをタップして答えを見る">
+          <div class="card__meta">
+            <span id="cardStatusBadge" class="badge badge--done is-hidden">覚えた済</span>
+            <span id="cardCounter" class="card__counter">1 / 30</span>
+          </div>
+
+          <div class="flashcard__front">
+            <p class="flashcard__label">原形</p>
+            <p id="fcBase" class="flashcard__word"></p>
+            <p id="fcFrontMeaning" class="flashcard__meaning"></p>
+            <p id="fcTapHint" class="flashcard__tap-hint">タップして過去形・過去分詞を見る</p>
+          </div>
+
+          <div id="fcBack" class="flashcard__back is-hidden">
+            <div class="forms-grid">
+              <div class="form-item">
+                <span class="form-item__label">原形</span>
+                <span id="fcBackBase" class="form-item__val"></span>
+              </div>
+              <div class="form-item">
+                <span class="form-item__label">過去形</span>
+                <span id="fcBackPast" class="form-item__val"></span>
+              </div>
+              <div class="form-item">
+                <span class="form-item__label">過去分詞</span>
+                <span id="fcBackPp" class="form-item__val"></span>
+              </div>
+            </div>
+            <p id="fcBackMeaning" class="flashcard__back-meaning"></p>
+            <div class="flashcard__speak-wrap">
+              <button type="button" id="fcSpeakBtn" class="speak-btn">🔊 3つの形を読み上げる</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="cardEmptyState" class="card empty-state is-hidden">
+          <p class="empty-state__title">すべての単語を覚えました！</p>
+          <p class="empty-state__desc">「まだ覚えていない単語だけ」のチェックを外すと全30語を復習できます。</p>
+          <button type="button" id="cardShowAllBtn" class="btn btn--secondary">すべての単語を表示</button>
+        </div>
+
+        <div id="cardGradeRow" class="action-grid">
+          <button type="button" id="cardNotYetBtn" class="btn btn--secondary">まだ</button>
+          <button type="button" id="cardMasteredBtn" class="btn btn--mastered">覚えた！</button>
+        </div>
+
+        <nav class="nav-row" aria-label="単語の切り替え">
+          <button type="button" id="cardPrevBtn" class="btn btn--secondary">← 前へ</button>
+          <button type="button" id="cardNextBtn" class="btn btn--secondary">次へ →</button>
+        </nav>
+
+        <div class="footer-actions">
+          <button type="button" id="cardResetProgressBtn" class="text-btn text-btn--danger">
+            「覚えた！」の記録をリセット
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================
+           3. クイズ（入力テスト）モード
+           ================================================= -->
+      <section id="quizSection" class="mode-section is-hidden" aria-label="入力クイズ">
+        <div class="card card-options">
+          <div class="filter-row">
+            <span id="quizScoreText" class="progress-text">今回の正解：0 / 0 問</span>
+            <button type="button" id="quizShuffleBtn" class="text-btn">出題順シャッフル</button>
+          </div>
+        </div>
+
+        <div class="card quiz-card">
+          <div class="card__meta">
+            <span class="badge badge--unit">過去形・過去分詞を入力</span>
+            <span id="quizCounter" class="card__counter">1 / 30</span>
+          </div>
+
+          <div class="quiz-prompt">
+            <p id="quizBase" class="quiz-prompt__word"></p>
+            <p id="quizMeaning" class="quiz-prompt__meaning"></p>
+          </div>
+
+          <div class="quiz-inputs">
+            <div class="input-group">
+              <label for="quizPastInput" class="sub-label">過去形</label>
+              <input
+                type="text"
+                id="quizPastInput"
+                class="text-input"
+                placeholder="過去形を入力"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </div>
+            <div class="input-group">
+              <label for="quizPpInput" class="sub-label">過去分詞</label>
+              <input
+                type="text"
+                id="quizPpInput"
+                class="text-input"
+                placeholder="過去分詞を入力"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+              >
+            </div>
+          </div>
+
+          <div id="quizResultArea" class="result-area is-hidden">
+            <div id="quizBanner" class="result-banner"></div>
+            <div class="answer-box">
+              <div class="answer-box__header">
+                <span class="answer-box__label">正解（原形 - 過去形 - 過去分詞）</span>
+                <button type="button" id="quizSpeakBtn" class="speak-btn">🔊 読み上げる</button>
+              </div>
+              <p id="quizCorrectText" class="answer-box__text"></p>
+            </div>
+          </div>
+
+          <div class="card__actions">
+            <button type="button" id="quizCheckBtn" class="btn btn--primary btn--full">判定する</button>
+            <div id="quizAfterRow" class="action-grid is-hidden">
+              <button type="button" id="quizRetryBtn" class="btn btn--secondary">もう一度</button>
+              <button type="button" id="quizNextAfterBtn" class="btn btn--primary">次の問題 →</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="nav-row" aria-label="クイズの切り替え">
+          <button type="button" id="quizPrevBtn" class="btn btn--secondary">← 前へ</button>
+          <button type="button" id="quizNextBtn" class="btn btn--secondary">次へ →</button>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/verbs.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

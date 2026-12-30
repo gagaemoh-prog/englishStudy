@@ -5,10 +5,14 @@
 
 ## ファイル構成
 
-- `index.html` … 画面レイアウト（3モードタブ・問題カード）
-- `style.css` … スマホ縦画面で見やすいレスポンシブデザイン
-- `app.js` … 単元切替・3モードのロジック・単語Diff比較・`localStorage` 進捗保存
-- `data/questions.js` … 問題データ（ここを編集して問題や単元を追加）
+- `index.html` … トップ画面（各学習アプリへのポータルメニュー）
+- `grammar/` … 文法・英作文トレーニングアプリ一式
+  - `grammar/index.html` … 学習画面（3モードタブ・問題カード）
+  - `grammar/progress.html` / `grammar/progress.js` … 単元別の学習進捗一覧ページ
+  - `grammar/style.css` … スマホ縦画面で見やすいレスポンシブデザイン
+  - `grammar/app.js` … 単元切替・3モードのロジック・単語Diff比較・音声読み上げ・`localStorage` 進捗保存
+  - `grammar/data/questions.js` … 問題データ（ここを編集して問題や単元を追加）
+- `participle/` … 過去分詞 単語帳（今後追加予定）
 
 ## 学習モード
 
