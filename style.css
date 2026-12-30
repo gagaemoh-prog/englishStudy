@@ -49,6 +49,32 @@ body {
   margin-bottom: 18px;
 }
 
+.header__top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.header-link:hover {
+  background: var(--primary-soft);
+  border-color: #bfdbfe;
+}
+
 .header__title {
   margin: 0;
   font-size: 1.35rem;
@@ -748,4 +774,133 @@ body {
 
 .is-hidden {
   display: none !important;
+}
+
+/* =========================================================
+   進捗一覧ページ（progress.html）
+   ========================================================= */
+.summary-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.summary-card__label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.summary-card__count {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.summary-card__percent {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--success);
+}
+
+.progress-bar--lg {
+  height: 12px;
+}
+
+.progress-bar--sm {
+  height: 6px;
+}
+
+.unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.unit-card {
+  margin-bottom: 0;
+}
+
+.unit-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.unit-card__title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.unit-card__summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.unit-card__count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.unit-card__percent {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--success);
+}
+
+.unit-card__bar {
+  margin-bottom: 12px;
+}
+
+.unit-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.unit-mode-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.unit-mode-item:hover {
+  background: var(--primary-soft);
+  border-color: #bfdbfe;
+}
+
+.unit-mode-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+
+.unit-mode-item__label {
+  font-weight: 700;
+}
+
+.unit-mode-item__count {
+  font-weight: 600;
+  color: var(--text-muted);
 }

@@ -765,7 +765,31 @@
     applyFilter(true);
   });
 
+  function applyInitialQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+    const paramUnit = params.get("unit");
+    const paramMode = params.get("mode");
+
+    if (paramUnit) {
+      const hasOption = [...unitSelect.options].some((opt) => opt.value === paramUnit);
+      if (hasOption) {
+        unitSelect.value = paramUnit;
+        state.unit = paramUnit;
+      }
+    }
+
+    if (paramMode && ["jp", "order", "write"].includes(paramMode)) {
+      state.mode = paramMode;
+      modeTabs.forEach((t) => {
+        const active = t.dataset.mode === paramMode;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+    }
+  }
+
   // 初期化
   initUnitOptions();
+  applyInitialQueryParams();
   applyFilter(true);
 })();

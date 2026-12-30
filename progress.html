@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>単元別の学習進捗 | 中2英語 学習アプリ</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__top">
+        <a href="index.html" class="header-link">← 学習画面に戻る</a>
+      </div>
+      <h1 class="header__title">単元別の学習進捗</h1>
+      <p class="header__subtitle">これまでのクリア状況を確認できます</p>
+    </header>
+
+    <main class="main">
+      <!-- 全体サマリー -->
+      <section class="card summary-card" aria-label="全体の進捗">
+        <div class="summary-card__top">
+          <div>
+            <p class="summary-card__label">全体の達成率</p>
+            <p id="totalCountText" class="summary-card__count">0 / 0 問 クリア</p>
+          </div>
+          <span id="totalPercentText" class="summary-card__percent">0%</span>
+        </div>
+        <div class="progress-bar progress-bar--lg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="totalProgressFill" class="progress-bar__fill"></div>
+        </div>
+      </section>
+
+      <!-- 単元別リスト -->
+      <section id="unitProgressList" class="unit-list" aria-label="単元ごとの進捗一覧"></section>
+
+      <!-- 全リセット -->
+      <div class="footer-actions">
+        <button type="button" id="resetAllProgressBtn" class="text-btn text-btn--danger">
+          すべての学習記録をリセット
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="data/questions.js?v=4"></script>
+  <script src="progress.js?v=4"></script>
+</body>
+</html>
